@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 15px;
+}
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.player-title {
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  word-break: break-word;
+  max-width: 320px;
+}
+.attempt-text {
+  font-size: 22px;
+  font-weight: bold;
+}
+.btn-generate {
+  background-color: #00e600;
+  color: #003300;
+  font-size: 26px;
+  font-weight: bold;
+  padding: 16px 65px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn-generate:hover {
+  background-color: #00cc00;
+}
+.slot-machine {
+  display: flex;
+  gap: 8px;
+  background-color: #4a4a6a;
+  padding: 6px;
+  border: 3px solid #222;
+  margin-top: 10px;
+}
+.reel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+@keyframes dropDown {
+  0% {
+    transform: translateY(-35px) scale(var(--scale, 1));
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(var(--scale, 1));
+    opacity: 1;
+  }
+}
+.cell img {
+  --scale: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(var(--scale));
+}
+.cell img[alt="apple"] {
+  --scale: 0.65;
+}
+.cell img[alt="lemon"] {
+  --scale: 0.8;
+}
+.cell img.animate {
+  animation: dropDown 0.25s ease-out;
+}
+.cell {
+  width: 115px;
+  height: 115px;
+  background-color: #ffffff;
+  border: 1px solid #888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  overflow: hidden; 
+}
+@media (max-width: 450px) {
+  .cell {
+    width: 90px;
+    height: 90px;
+    padding: 6px;
+  }
+  .btn-generate {
+    padding: 14px 45px;
+    font-size: 22px;
+  }
+}
